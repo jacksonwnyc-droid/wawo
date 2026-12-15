@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#000000">
+<title>Usage Tracker Demo</title>
+
+
+<style>
+* {
+box-sizing: border-box;
+}
+body {
+margin: 0;
+background: #fff;
+font-family: "Helvetica Neue", Helvetica, sans-serif;
+font-weight: 200;
+color: #777;
+}
+.screen {
+min-height: 100dvh;
+position: relative;
+display: flex;
+flex-direction: column;
+align-items: center;
+text-align: center;
+padding: 18px;
+}
+.close {
+position: absolute;
+top: 10px;
+right: 15px;
+font-size: 32px;
+font-weight: 300;
+color: #888;
+background: none;
+border: none;
+}
+.summary {
+width: 100%;
+margin-top: 10vh;
+}
+.message {
+font-size: 23px;
+font-weight: 300;
+line-height: 1.5;
+}
+.duration {
+font-size: 65px;
+font-weight: 300;
+color: #444;
+margin: 8px 0;
+}
+.start {
+font-size: 16px;
+font-weight: 300;
+color: #999;
+}
+.badge {
+display: inline-block;
+background: #555555;
+color: white;
+border-radius: 30px;
+padding: 4px 16px;
+font-size: 16px;
+margin-top: 15px;
+font-weight: 400;
+}
+.bottom {
+margin-top: auto;
+width: 100%;
+padding-top: 40px;
+padding-bottom: 40px;
+}
+.instructions {
+font-size: 16px;
+line-height: 1.5;
+color: #666666;
+margin-bottom: 20px;
+}
+.notice {
+font-size: 16px;
+margin-bottom: 16px;
+color: #444444;
+}
+.action {
+width: 100%;
+height: 52px;
+border-radius: 4px;
+font-family: inherit;
+font-size: 16px;
+font-weight: 300;
+margin-bottom: 10px;
+}
+.done {
+border: 1px solid #2864ce;
+background: white;
+color: #2864ce;
+}
+.continue {
+background: #2864ce;
+color: white;
+border: none;
+}
+.lock-icon {
+width: 22px;
+height: 22px;
+object-fit: contain;
+vertical-align: middle;
+margin-right: 5px;
+}
+html {
+background: #000000;
+}
+
+body {
+background: #000000;
+padding-top: env(safe-area-inset-top);
+padding-bottom: max(13px, env(safe-area-inset-bottom))
+}
+
+.screen {
+background: #ffffff;
+min-height: calc(100dvh - env(safe-area-inset-top) - max(13px, env(safe-area-inset-bottom)));
+}
+.instructions,
+.notice {
+color: #666666 !important;
+font-weight: 400;
+opacity: 1;
+}
+.instructions {
+max-width: none;
+width: calc(100% + 28px);
+margin-left: -14px;
+margin-right: -14px;
+padding: 0;
+box-sizing: border-box;
+}
+</style>
+</head>
+
+<body>
+<div class="screen">
+
+<button class="close" onclick="edit()">×</button>
+
+<div class="summary">
+<div class="message">
+You've been using the
+<span id="app">calculator</span>
+<br>for
+</div>
+
+<div class="duration" id="duration"
+onclick="edit()">1 minute</div>
+
+<div class="start" onclick="edit()">
+Start time:
+<span id="start">3:39:56 PM</span>
+</div>
+
+<div class="badge">
+<img src="White Shield on Dark Gray App Icon (1).png"
+class="lock-icon" alt="">
+App Self-Lock
+</div>
+</div>
+
+<div class="bottom">
+
+<div class="instructions">
+If you're done, show this screen to your teacher.
+Press "Continue Session" to return to the calculator.
+</div>
+
+<div class="notice">
+App Self-Lock will end when you are done.
+</div>
+
+<button class="action done" onclick="finish()">
+I'm Done
+</button>
+
+<button class="action continue" onclick="resume()">
+Continue Session
+</button>
+
+<div class="prototype">
+</div>
+
+</div>
+</div>
+
+<script>
+const fields = ["app", "duration", "start"];
+
+fields.forEach(id => {
+const saved = localStorage.getItem(id);
+if (saved !== null) {
+document.getElementById(id).textContent = saved;
+}
+});
+
+function edit() {
+const labels = [
+"Enter demo app name",
+"Enter simulated duration",
+"Enter simulated start time"
+];
+
+fields.forEach((id, i) => {
+const el = document.getElementById(id);
+const value = prompt(labels[i], el.textContent);
+
+if (value !== null && value.trim()) {
+el.textContent = value;
+localStorage.setItem(id, value);
+}
+});
+}
+
+function finish() {
+alert("Demonstration session completed.");
+}
+
+function resume() {
+alert("Simulated session resumed.");
+}
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+navigator.serviceWorker.register("./sw.js");
+}
+</script>
+</body>
+</html>
